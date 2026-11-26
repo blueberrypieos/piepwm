@@ -1,0 +1,29 @@
+Source: piepwm
+Section: kernel
+Priority: optional
+Maintainer: Maxwell <maxwell@blueberrypieos.com>
+Build-Depends: pietoolchain-host (>= 0.3.2), pietoolchain-sdk (>= 0.3.1),
+ blueberry-pie-os-kernel-dev (>= 12377.121.6+pie10)
+Standards-Version: 4.7.3
+Homepage: https://github.com/blueberrypieos/piepwm
+Vcs-Git: https://github.com/blueberrypieos/piepwm.git
+Vcs-Browser: https://github.com/blueberrypieos/piepwm
+Rules-Requires-Root: no
+
+Package: piepwm
+Architecture: darwin-arm64
+Depends: base-files (>= 9), blueberry-pie-os-kernel (>= 12377.121.6+pie10), kext-tools (>= 2),
+ corefoundation, iokit, libsystem
+Description: hardware PWM for the Raspberry Pi 4 and 5
+ piepwm.kext drives the PWM blocks of the Raspberry Pi 4 (BCM2835) and
+ the Raspberry Pi 5 and 500 (RP1). A block is driven when config.txt
+ turns it on, with dtoverlay=pwm or pwm-2chan. The fan's block on the
+ Raspberry Pi 5 is left to the kernel's thermal driver. libpiepwm and the
+ pwm tool list the chips, and read and set their channels.
+
+Package: piepwm-dev
+Section: libdevel
+Architecture: darwin-arm64
+Depends: piepwm (= ${binary:Version})
+Description: hardware PWM for the Raspberry Pi 4 and 5: development files
+ The headers and pkg-config file for building programs against libpiepwm.

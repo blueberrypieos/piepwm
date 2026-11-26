@@ -1,0 +1,3 @@
+usr/include/*
+usr/lib/libpiepwm.dylib
+usr/lib/pkgconfig/*
